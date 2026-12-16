@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML-JEPA project map</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Sans+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet field manual, as requested: NieR:Automata archive terminal
+   IDEA   a YoRHa unit's mission file: menu on the left, numbered data entries on the right
+   PICTURE the pipeline drawn as two supply lines meeting at the evaluation node
+   COLOUR sand paper #d1cdb7, umber ink #4e4b42, pale panels, one rust alert #a8432b
+   TYPE   Noto Sans, Noto Sans Mono for commands
+   LAYOUT sticky menu left above 860px; stacks to a top menu on phones */
+:root{--sand:#d1cdb7;--paper:#dcd8c0;--panel:#e4e0cb;--ink:#4e4b42;--soft:#8b8775;--rule:#b9b49c;--alert:#a8432b;--ok:#55704a}
+:root[data-theme=dark]{--sand:#2b2a25;--paper:#33322c;--panel:#3b3a33;--ink:#dcd8c0;--soft:#a9a48f;--rule:#57554a;--alert:#d9785f;--ok:#9bb88c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sand:#2b2a25;--paper:#33322c;--panel:#3b3a33;--ink:#dcd8c0;--soft:#a9a48f;--rule:#57554a;--alert:#d9785f;--ok:#9bb88c}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--sand);color:var(--ink);font:15.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip;
+ background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(78,75,66,.035) 3px 4px)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:28px max(4vw,16px) 14px;border-bottom:2px solid var(--ink)}
+.top h1{margin:0;font-weight:600;font-size:clamp(28px,4vw,42px);letter-spacing:.04em;line-height:1.05}
+.top p{margin:4px 0 0;color:var(--soft);letter-spacing:.08em;font-size:13px}
+.stamp{font:13px "Noto Sans Mono",monospace;letter-spacing:.08em;color:var(--soft);text-align:right}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:22px max(4vw,16px) 60px;max-width:1280px}
+nav{position:sticky;top:20px;align-self:start}
+nav .lbl{font-size:12px;letter-spacing:.2em;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
+nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;color:var(--ink);text-decoration:none;letter-spacing:.06em;font-size:14.5px}
+nav a::before{content:"";width:8px;height:8px;background:var(--ink);opacity:.35}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--sand);outline:none}
+nav a:hover::before,nav a:focus-visible::before{background:var(--sand);opacity:1}
+section{background:var(--paper);border:1px solid var(--rule);margin-bottom:22px;box-shadow:4px 4px 0 rgba(78,75,66,.12)}
+.bar{display:flex;justify-content:space-between;gap:12px;background:var(--ink);color:var(--sand);padding:7px 14px;font-size:13px;letter-spacing:.14em}
+.body{padding:16px 18px 18px}
+h2{margin:0 0 10px;font-weight:600;font-size:clamp(21px,2.6vw,26px);line-height:1.15;letter-spacing:.02em}
+p{margin:0 0 10px;max-width:72ch}
+.hyp{border-left:4px solid var(--alert);padding:8px 12px;background:var(--panel)}
+code{font:13.5px "Noto Sans Mono",monospace;background:var(--panel);padding:1px 5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;font-size:12.5px;letter-spacing:.12em;color:var(--soft);border-bottom:2px solid var(--ink);padding:7px 8px}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+.scroll{overflow-x:auto}
+.ok{color:var(--ok);font-weight:600;white-space:nowrap}.wait{color:var(--alert);font-weight:600;white-space:nowrap}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px 14px;align-items:center;margin:6px 0 4px}
+.line{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.node{border:1px solid var(--ink);background:var(--panel);padding:6px 10px;font-size:13.5px;line-height:1.3}
+.node b{display:block;font-size:12px;letter-spacing:.12em;color:var(--soft);font-weight:600}
+.arrow{width:26px;height:2px;background:var(--ink);position:relative;flex:none}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink)}
+.meet{grid-row:1/3;grid-column:2;border:2px solid var(--ink);background:var(--ink);color:var(--sand);padding:12px;text-align:center;font-size:14px;line-height:1.35}
+.meet b{display:block;letter-spacing:.14em;font-size:12px;opacity:.75}
+.tree{list-style:none;padding:0;margin:0;font-size:14.5px}
+.tree li{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.tree li.sub{padding-left:22px;grid-template-columns:minmax(128px,208px) minmax(0,1fr)}
+.tree code{background:none;padding:0;font-weight:600}
+.new{color:var(--alert);font-weight:600;margin-left:6px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin:0 0 8px}
+.cmd pre{margin:0;background:var(--ink);color:var(--sand);padding:9px 12px;font:13px/1.5 "Noto Sans Mono",monospace;overflow-x:auto}
+.cmd pre span{color:var(--soft)}
+.cmd button{font:600 12px "Noto Sans",sans-serif;letter-spacing:.12em;min-width:64px;min-height:40px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.cmd button:hover,.cmd button:focus-visible{background:var(--ink);color:var(--sand);outline:none}
+ol.next{margin:0;padding-left:22px}ol.next li{padding:4px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:10px 12px}
+.card b{display:block;letter-spacing:.1em;font-size:12.5px;color:var(--soft);margin-bottom:4px}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav{position:static;display:flex;flex-wrap:wrap;gap:2px}nav .lbl{width:100%}nav a{min-height:44px}}
+@media(max-width:620px){.flow{grid-template-columns:minmax(0,1fr)}.meet{grid-row:auto;grid-column:auto}.two{grid-template-columns:minmax(0,1fr)}.tree li,.tree li.sub{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div><h1>ML-JEPA · Project Map</h1><p>GOOD VIEWS VS BAD VIEWS · CALIBRATED CONVERGENCE TO DINOV2</p></div>
+<div class="stamp">ARCHIVE UPDATED 2026.12.02<br>FLICKR30K · PRH-PROOF · GRÖGER ET AL.</div>
+</header>
+
+<div class="shell">
+<nav aria-label="Sections">
+<div class="lbl">MENU</div>
+<a href="#mission">Mission</a><a href="#tree">Folder structure</a><a href="#downloads">Downloads</a><a href="#outputs">Outputs</a>
+<a href="#views">Bad views</a><a href="#metrics">Metrics</a><a href="#commands">Commands</a><a href="#next">Next</a>
+</nav>
+
+<main>
+<section id="mission"><div class="bar"><span>FILE 01</span><span>MISSION</span></div><div class="body">
+<h2>Train two text JEPAs, measure which one sees the world like DINOv2</h2>
+<p>Both encoders learn from Flickr30k captions only. They differ in one thing: the view recipe. We then compare each one's neighbourhoods with frozen DINOv2's neighbourhoods on the same images, using calibrated metrics.</p>
+<p class="hyp"><b>Hypothesis.</b> Calibrated score (good views) &gt; calibrated score (bad views), mostly on local metrics.</p>
+<div class="flow" aria-label="Pipeline">
+<div class="line"><div class="node"><b>TEXT</b>Flickr captions</div><div class="arrow"></div><div class="node"><b>VIEWS</b>good | bad</div><div class="arrow"></div><div class="node"><b>SERVER GPU</b>prh-proof train.py</div><div class="arrow"></div><div class="node"><b>X</b>text embeddings</div></div>
+<div class="line"><div class="node"><b>IMAGES</b>Flickr photos</div><div class="arrow"></div><div class="node"><b>MAC</b>DINOv2, frozen</div><div class="arrow"></div><div class="node"><b>Y</b>2,014 × 768</div></div>
+<div class="meet"><b>EVALUATE</b>6 metrics<br>+ calibration</div>
+</div>
+</div></section>
+
+<section id="tree"><div class="bar"><span>FILE 02</span><span>FOLDER STRUCTURE</span></div><div class="body">
+<h2>Everything lives in <code>ML-JEPA-main/</code></h2>
+<ul class="tree">
+<li><code>configs/</code><span>good_views.yaml / bad_views.yaml: the paper's Flickr settings; they differ only in <code>views.recipe</code><span class="new">CHANGED</span></span></li>
+<li><code>src/platonic_jepa/</code><span>the package</span></li>
+<li class="sub"><code>views/</code><span>flickr.py reads captions · text_views.py: <code>make_bad_views</code>, <code>make_good_views</code><span class="new">NEW</span></span></li>
+<li class="sub"><code>training/runner.py</code><span>config → exact prh-proof <code>train.py</code> command<span class="new">NEW</span></span></li>
+<li class="sub"><code>embeddings/</code><span>dinov2.py (image side) · prh_format.py (read/write any run's embeddings)<span class="new">NEW</span></span></li>
+<li class="sub"><code>metrics/</code><span>convergence.py (6 metrics) · groger_calibration.py<span class="new">NEW</span> · similarity.py, calibration.py = first prototypes</span></li>
+<li class="sub"><code>evaluate.py</code><span>any X folder vs Y folder → table: raw, τ, p, calibrated<span class="new">NEW</span></span></li>
+<li class="sub"><code>baselines.py</code><span>stand-in X's: dinov2_noisy, tfidf, random<span class="new">NEW</span></span></li>
+<li class="sub"><code>cli.py</code><span>all commands (see File 07)<span class="new">CHANGED</span></span></li>
+<li><code>scripts/</code><span>playground_dino.py (matplotlib) · playground_plotly.py (browser)<span class="new">NEW</span></span></li>
+<li><code>tests/</code><span>54 tests: views, embeddings, metrics, evaluate</span></li>
+<li><code>docs/</code><span>overview.html (this) · views.md · embeddings.md · decisions.md</span></li>
+<li><code>data/flickr30k/</code><span>downloaded dataset, not in git</span></li>
+<li><code>runs/</code><span>embeddings we produce, not in git</span></li>
+<li><code>results/</code><span>playground figures and pages</span></li>
+</ul>
+<p style="margin-top:10px">The top-level <code>convergence_metrics/</code> is an old copy, now inside <code>metrics/</code>. Delete it.</p>
+</div></section>
+
+<section id="downloads"><div class="bar"><span>FILE 03</span><span>DOWNLOADS</span></div><div class="body">
+<h2>Three things were downloaded, all outside git</h2>
+<div class="scroll"><table>
+<thead><tr><th>WHAT</th><th>WHERE</th><th>SIZE</th></tr></thead>
+<tbody>
+<tr><td>Flickr30k: CSV + 31,783 images</td><td><code>data/flickr30k/</code> (the .zip can be deleted)</td><td>4.4 GB</td></tr>
+<tr><td>DINOv2 ViT-B/14 weights (downloaded automatically, once)</td><td><code>~/.cache/huggingface/hub/models--timm--vit_base_patch14_dinov2.lvd142m/</code></td><td>346 MB</td></tr>
+<tr><td>Python packages</td><td>conda env <code>mljepa</code></td><td>—</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="outputs"><div class="bar"><span>FILE 04</span><span>OUTPUTS</span></div><div class="body">
+<h2>Image side done; text side waits for the server</h2>
+<div class="scroll"><table>
+<thead><tr><th>FOLDER</th><th>CONTENT</th><th>STATUS</th></tr></thead>
+<tbody>
+<tr><td><code>runs/ref/flickr_dinov2/</code></td><td>Y: 2,014 val+test images × 768</td><td class="ok">■ DONE</td></tr>
+<tr><td><code>runs/baselines/…</code></td><td>dinov2_noisy, tfidf, random: stand-ins to test the metrics</td><td class="ok">■ READY TO MAKE</td></tr>
+<tr><td><code>runs/good/</code></td><td>X good: copy of the friend's run <code>embeddings/</code></td><td class="wait">■ NEEDS SERVER</td></tr>
+<tr><td><code>runs/bad/</code></td><td>X bad: to train</td><td class="wait">■ NEEDS SERVER</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px">All of them use prh-proof's file layout, and rows are matched by <code>pair_id</code>, so one loader reads them all.</p>
+</div></section>
+
+<section id="views"><div class="bar"><span>FILE 05</span><span>BAD VIEWS</span></div><div class="body">
+<h2>One switch: where each view's text comes from</h2>
+<div class="two">
+<div class="card"><b>GOOD VIEWS · same_scene</b>Each of the 8 views is a masked crop of a <em>different</em> caption of the image. prh-proof: <code>--caption-views</code>.</div>
+<div class="card"><b>BAD VIEWS · same_document_segments</b>All 8 views are masked crops of <em>one</em> caption. prh-proof: the flag left off.</div>
+</div>
+<p style="margin-top:12px">Training stays in prh-proof, so the paper's encoder, loss and optimizer are used unchanged. <code>text_views.py</code> is a readable copy for inspection and tests. Details: <code>docs/views.md</code>.</p>
+</div></section>
+
+<section id="metrics"><div class="bar"><span>FILE 06</span><span>METRICS</span></div><div class="body">
+<h2>Raw score → shuffled null → calibrated score</h2>
+<p><code>evaluate</code> keeps the shared <code>pair_id</code>s, centres columns and L2-normalises rows, then for each metric: raw score → 200 shuffles of Y's rows → τ (95th percentile) → p-value → <b>calibrated = max((raw − τ)/(1 − τ), 0)</b>.</p>
+<div class="two">
+<div class="card"><b>LOCAL · NEIGHBOURS</b>mutual kNN · cycle-kNN · CKNNA</div>
+<div class="card"><b>GLOBAL · WHOLE GEOMETRY</b>unbiased CKA · RSA · Procrustes</div>
+</div>
+</div></section>
+
+<section id="commands"><div class="bar"><span>FILE 07</span><span>COMMANDS</span></div><div class="body">
+<h2>From <code>ML-JEPA-main</code>, after <code>conda activate mljepa</code></h2>
+<div id="cmds"></div>
+</div></section>
+
+<section id="next"><div class="bar"><span>FILE 08</span><span>NEXT</span></div><div class="body">
+<h2>Four steps to the result</h2>
+<ol class="next">
+<li>Run the stand-ins through <code>evaluate</code>. TF-IDF is the floor to beat.</li>
+<li>Server: copy the good run's <code>embeddings/</code> and <code>hparams.yaml</code> into <code>runs/good/</code>, then evaluate.</li>
+<li>Make <code>configs/bad_views.yaml</code> match the good run's real settings, train the bad run, evaluate.</li>
+<li>Score across training epochs (good vs bad), then nuisance directions and shaping.</li>
+</ol>
+</div></section>
+</main>
+</div>
+
+<script>
+{
+const CMDS = [
+ ["pip install -e '.[dev,vision]'", "once"],
+ ["pytest -q", "expect 54 passed"],
+ ["python -m platonic_jepa show-views --recipe same_scene", "see good views (omit the flag for bad)"],
+ ["python -m platonic_jepa train-command configs/bad_views.yaml", "paper's command; run it on the server"],
+ ["python -m platonic_jepa embed-dino --flickr-dir data/flickr30k", "Y (done)"],
+ ["python scripts/playground_plotly.py --index 42", "explore one image"],
+ ["python -m platonic_jepa make-baselines", "stand-in X's"],
+ ["python -m platonic_jepa evaluate --x runs/baselines/tfidf runs/good --n-perm 50", "metrics table"],
+];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const box = document.getElementById("cmds");
+box.innerHTML = CMDS.map(([c, note], i) =>
+  `<div class="cmd"><pre>${esc(c)}  <span># ${esc(note)}</span></pre><button type="button" data-i="${i}">COPY</button></div>`).join("");
+box.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const done = t => { b.textContent = t; setTimeout(() => b.textContent = "COPY", 1200); };
+  try { navigator.clipboard.writeText(CMDS[b.dataset.i][0]).then(() => done("COPIED"), () => done("SELECT")); }
+  catch (err) { done("SELECT"); }
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+data/
+datasets/
+checkpoints/
+outputs/
+wandb/
+mlruns/
+logs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
+runs/
+# data, runs, checkpoints, logs: never commit
+# secrets
+# python / jupyter
+*.pyc
+.ipynb_checkpoints/
+# the pinned clone (see scripts/setup_prh.sh)
+prh-proof/
+# latex build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg

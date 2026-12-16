@@ -1,0 +1,15 @@
+name: jepa
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.11            # CHECK: python --version in the jepa env
+  - pip
+  - pip:
+      # Replace with exact versions: on the server run  conda activate jepa && pip freeze | grep -iE "torch|numpy|pandas|scipy|scikit-learn|matplotlib|transformers|wandb|lightning|hydra|jupyter|pytest"
+      - torch
+      - numpy
+      - pandas
+      - scipy
+      - scikit-learn
+      - matplotlib
+      - jupyter
+      - pytest

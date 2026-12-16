@@ -1,0 +1,56 @@
+experiment:
+  name: bad_views_shaped
+  seed: 0
+  hypothesis: "TBD: preregister before training"
+dataset:
+  name: flickr30k
+  version: "Karpathy split, prh-proof format (data/flickr30k/flickr_annotations_30k.csv)"
+  split: train (29k images, 5 captions each)
+  pairing_key: img_id
+  held_out_eval_set: "val (1,014) + test (1,000) images, first caption each"
+views:
+  recipe: same_document_segments
+  documentation: "Same views as bad_views.yaml; only the shaping intervention differs."
+  n_global: 2
+  n_local: 6
+  global_scale: [0.5, 1.0]
+  local_scale: [0.15, 0.5]
+  mask_ratio: 0.15
+  max_len: 64
+model:
+  encoder: "prh-proof TextEncoder (BERT-style, trained from scratch, bert-base-uncased tokenizer)"
+  arch: small
+  predictor: "none: LeJEPA (invariance to the mean of the global views + SIGReg)"
+  target_update: "none: LeJEPA has no EMA target"
+  representation_layer: "backbone 'embedding' written by OnlineWriter (not the projector 'proj')"
+training:
+  # Matched to the team's good-view run on dhlabsrv1 (prh-proof run 20261130/143340/4ce8c9f565c2).
+  # Paper values were batch_size 256, epochs 200, val_every 10.
+  batch_size: 64
+  epochs: 10
+  steps: null
+  keep_epochs: true
+  workers: 4
+  learning_rate: 0.0005
+  sigreg_weight: 0.02
+  optimizer: "AdamW, weight decay 0.05, linear warmup + cosine schedule"
+  val_every: 2
+  accelerator: "1 device; the good run logged precision 32-true, i.e. prh-proof found no CUDA GPU (check before the bad run)"
+  precision: 32-true
+  checkpoint_dir: outputs/checkpoints
+  save_every: "prh-proof default (last.ckpt every 250 steps)"
+evaluation:
+  checkpoint_interval: TBD
+  representations: TBD
+  metrics: [procrustes_similarity, neighbor_overlap]
+  knn_k: 10
+  null_permutations: 199
+  null_scheme: "TBD: verify paper-accurate null"
+  seed: 0
+shaping:
+  enabled: true
+  penalty: TBD
+  layer: TBD
+  concept: TBD
+  refresh_every: TBD
+  weight: TBD
